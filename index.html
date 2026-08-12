@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Choisis ton profil</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            min-height: 100vh;
+            font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(135deg, #0f172a, #312e81, #581c87);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+        }
+
+        .container { width: 100%; max-width: 1000px; text-align: center; }
+
+        h1 {
+            font-size: clamp(2.2rem, 6vw, 4rem);
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #d1d5db;
+            margin-bottom: 40px;
+            font-size: 1.1rem;
+        }
+
+        .profiles {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .profile {
+            padding: 45px 30px;
+            border-radius: 28px;
+            background: rgba(255,255,255,.10);
+            border: 1px solid rgba(255,255,255,.20);
+            backdrop-filter: blur(15px);
+            box-shadow: 0 20px 50px rgba(0,0,0,.25);
+            transition: .3s ease;
+        }
+
+        .profile:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 28px 60px rgba(0,0,0,.4);
+        }
+
+        .profile.selected {
+            border: 2px solid #c4b5fd;
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 0 35px rgba(167,139,250,.5);
+        }
+
+        .avatar {
+            width: 105px;
+            height: 105px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.8rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #6366f1, #a855f7);
+            box-shadow: 0 10px 30px rgba(99,102,241,.45);
+        }
+
+        h2 { font-size: 2rem; margin-bottom: 10px; }
+        .description { color: #d1d5db; margin-bottom: 25px; }
+
+        button {
+            border: 0;
+            padding: 14px 30px;
+            border-radius: 50px;
+            color: white;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: .2s ease;
+        }
+
+        button:hover { transform: scale(1.05); }
+
+        #result {
+            margin-top: 30px;
+            min-height: 55px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .message {
+            padding: 14px 24px;
+            border-radius: 15px;
+            background: rgba(255,255,255,.10);
+            border: 1px solid rgba(255,255,255,.15);
+            animation: fade .3s ease;
+        }
+
+        .message strong { color: #c4b5fd; }
+
+        @keyframes fade {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 700px) {
+            .profiles { grid-template-columns: 1fr; }
+            body { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <main class="container">
+        <h1>Choisis ton profil</h1>
+        <p class="subtitle">Qui veux-tu sélectionner ?</p>
+
+        <section class="profiles">
+            <div class="profile" id="john">
+                <div class="avatar">J</div>
+                <h2>John</h2>
+                <p class="description">Choisis le profil de John</p>
+                <button onclick="chooseProfile('John')">Choisir John</button>
+            </div>
+
+            <div class="profile" id="hamoudi">
+                <div class="avatar">H</div>
+                <h2>Hamoudi</h2>
+                <p class="description">Choisis le profil de Hamoudi</p>
+                <button onclick="chooseProfile('Hamoudi')">Choisir Hamoudi</button>
+            </div>
+        </section>
+
+        <div id="result"></div>
+    </main>
+
+    <script>
+        function chooseProfile(name) {
+            document.querySelectorAll(".profile").forEach(profile => {
+                profile.classList.remove("selected");
+            });
+
+            document.getElementById(name.toLowerCase()).classList.add("selected");
+
+            document.getElementById("result").innerHTML = `
+                <div class="message">
+                    Tu as choisi <strong>${name}</strong> 🎉
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>
